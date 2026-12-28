@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=820"><title>Vishal Containers - Joining Form</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#8b939c;font:9.5pt Calibri,Arial,sans-serif;color:#111}
+.bar{position:sticky;top:0;z-index:2;background:#1d2b3a;padding:10px;text-align:center}
+.bar button{font:600 15px Arial;padding:9px 20px;margin:0 5px;border:0;border-radius:4px;cursor:pointer;background:#fff;color:#111}
+.page{width:210mm;height:296mm;margin:12px auto;padding:9mm;background:#fff;overflow:hidden}
+h1{margin:0;text-align:center;font-size:17pt}.sub{text-align:center;font-weight:700;font-size:11.5pt}.conf{text-align:center;font-style:italic;margin-bottom:2mm}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+td{border:1px solid #444;padding:.6mm 1.5mm;height:8.4mm;vertical-align:middle}
+td.l{font-weight:700;background:#f2f2f2}
+.h{background:#222;color:#fff;font-weight:700;padding:1mm 2mm;margin-top:2mm}
+.s{background:#ccc;font-weight:700;height:5.5mm}
+.n{font-style:italic;font-size:8.5pt;height:auto;padding:1mm 2mm}
+input[type=text],textarea{width:100%;border:0;font:10.5pt Calibri,Arial,sans-serif;background:#eef5ff;outline-offset:-1px;resize:none;text-transform:uppercase}
+textarea{height:9.5mm;display:block;overflow:hidden}
+label{white-space:nowrap;margin-right:2.5mm}label input{vertical-align:-2px;margin:0 1mm 0 0}
+.photo{height:36mm;text-align:center;cursor:pointer}.photo img{max-height:34mm;max-width:100%}
+@page{size:A4;margin:0}
+@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar{display:none}.page{margin:0;break-after:page}.page:last-of-type{break-after:auto}input[type=text],textarea{background:transparent}.hint{display:none}}
+</style></head><body>
+<div class="bar"><button onclick="print()">Print / Save PDF</button><button id="clr">Clear form</button></div>
+<div id="f"></div>
+<script>
+const t=n=>`<input type="text" aria-label="${n}">`;
+const date=n=>`<input type="text" aria-label="${n}" placeholder="DD / MM / YYYY" inputmode="numeric">`;
+const c=(g,...o)=>o.map(x=>`<label><input type="checkbox" ${g?`data-g="${g}"`:''}>${x}</label>`).join(' ');
+const L=x=>`<td class="l">${x}</td>`;
+const val=(n,v)=>v===undefined?t(n):v;
+const two=(a,b,x,y)=>`<tr>${L(a)}<td>${val(a,x)}</td>${L(b)}<td>${val(b,y)}</td></tr>`;
+const one=(a,v)=>`<tr>${L(a)}<td colspan="3">${val(a,v)}</td></tr>`;
+const area=a=>one(a,`<textarea aria-label="${a}" rows="2"></textarea>`);
+const sec=(h,r)=>`<div class="h">${h}</div><table><colgroup><col style="width:20%"><col style="width:30%"><col style="width:20%"><col style="width:30%"></colgroup>${r}</table>`;
+const note=x=>`<tr><td colspan="4" class="n">${x}</td></tr>`;
+const contact=i=>`<tr><td colspan="4" class="s">EMERGENCY CONTACT ${i}</td></tr>`+two('Full Name:','Relationship:')+two('Primary Mobile:','Alternate Mobile:')+two('Address / City:','Preferred Language:');
+const p1=`<h1>VISHAL CONTAINERS LTD.</h1><div class="sub">FACTORY WORKER INFORMATION &amp; EMERGENCY CONTACT FORM</div><div class="conf">Confidential — For employment records and emergency use</div>`
++sec('1. WORKER PERSONAL DETAILS',two('Worker ID / Code:','Date of Joining:',undefined,date('Date of Joining'))+two('Full Name (as per ID):','Date of Birth:',undefined,date('Date of Birth'))+two('Preferred Name:',"Father's / Husband's Name:")+two('Gender (optional):','Blood Group (if known):',c('gender','Male','Female','Other'))+two('Mobile Number:','Alternate Number:')+area('Permanent Address:')+two('Native Place:','PIN Code:')+area('Current / Local Address:')+two('Languages Spoken:','Marital Status (optional):',undefined,c('marital','Married','Unmarried')))
++sec('2. EMPLOYMENT DETAILS',two('Department / Section:','Designation / Job:')+two('Employment Type:','Contractor Name (if any):',c('emp','Permanent','Contract','Daily Wage'))+two('Shift / Working Hours:','Weekly Off:')+two('Supervisor / Team Leader:','Supervisor Contact:')+two('Skill / Trade:','Previous Experience:'))
++sec('3. TWO RELATIVE / EMERGENCY CONTACTS',note('Please provide two people who can be contacted if there is an emergency. Obtain their consent before recording their contact details.')+contact(1)+contact(2));
+const p2=sec('4. IDENTIFICATION &amp; DOCUMENT CHECKLIST',two('ID Proof Type:','Last 4 Digits / Reference:',c('id','Voter ID','Driving Licence')+'<br>'+c('id','Other:')+'<input type="text" aria-label="Other ID" style="width:65%">')+one('Address Proof (if different):')+two('Documents Received:','Other (specify):',c('','Photo','ID Proof','Address Proof'))+one('Verified By:')+note('Avoid collecting full Aadhaar numbers or unnecessary copies of identity documents. Record only information required for a lawful employment purpose and store it securely.'))
++sec('5. SAFETY, HEALTH &amp; PPE (JOB-RELATED)',two('Safety Induction Date:','Induction By:',date('Safety Induction Date'))+two('PPE Issued:','PPE Issue Date:',c('','Safety Shoes','Helmet','Gloves','Goggles','Ear Protection').replace(/<\/label> <label><input type="checkbox" >Gloves/,'</label><br><label><input type="checkbox">Gloves'),date('PPE Issue Date'))+two('Machine / Task Training:','Training Date:',undefined,date('Training Date'))+area('Job-related restrictions or accommodation voluntarily disclosed:')+one('Reviewed By:'))
++sec('6. PAYROLL / ADMINISTRATION (OPTIONAL — IF NEEDED)',two('Wage Rate / Salary:','Payment Frequency:',undefined,c('pay','Monthly','Weekly','Daily'))+two('Bank Name (optional):','Account Details Stored Separately:',undefined,c('acc','Yes','No'))+two('PF / ESIC / UAN (if applicable):','Payroll Reference:'))
++sec('7. WORKER DECLARATION &amp; SIGNATURES',note('I confirm that the information provided above is accurate to the best of my knowledge. I understand that the contact details of my nominated relatives/emergency contacts may be used for employment-related emergency communication. I will inform the company if my details change.')+`<tr style="height:16mm">${L('Worker Signature / Thumb Impression:')}<td></td>${L('Date:')}<td>${date('Declaration Date')}</td></tr>`+two('Form Filled By:','Checked By:')+`<tr>${L('Worker Photo:')}<td class="photo" id="ph"><span>Affix Passport Size Photo Here (Optional)<br><small class="hint">Click to add photo</small></span></td>${L('Company Stamp &amp; Authorised Sign:')}<td></td></tr>`+note('ADMIN NOTE: Keep this form confidential, restrict access to authorised staff, and collect only details needed for a legitimate purpose. Update emergency contacts when the worker requests a change.'));
+const f=document.getElementById('f');
+f.innerHTML=`<div class="page">${p1}</div><div class="page">${p2}</div>`;
+f.addEventListener('change',e=>{const g=e.target.dataset.g;if(g&&e.target.checked)f.querySelectorAll(`[data-g="${g}"]`).forEach(x=>x.checked=x===e.target)});
+const ph=document.getElementById('ph'),blank=ph.innerHTML,pick=document.createElement('input');pick.type='file';pick.accept='image/*';
+ph.onclick=()=>pick.click();
+pick.onchange=()=>{if(!pick.files[0])return;const r=new FileReader();r.onload=()=>ph.innerHTML=`<img alt="Worker photo" src="${r.result}">`;r.readAsDataURL(pick.files[0])};
+let armed;const b=document.getElementById('clr');
+b.onclick=()=>{if(!armed){armed=setTimeout(()=>{armed=0;b.textContent='Clear form'},3000);b.textContent='Click again to clear';return}clearTimeout(armed);armed=0;b.textContent='Clear form';f.querySelectorAll('input,textarea').forEach(x=>x.type=='checkbox'?x.checked=false:x.value='');ph.innerHTML=blank;pick.value=''};
+</script></body></html>
